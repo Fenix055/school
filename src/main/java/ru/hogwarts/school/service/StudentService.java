@@ -2,6 +2,7 @@ package ru.hogwarts.school.service;
 
 import ru.hogwarts.school.model.Student;
 import ru.hogwarts.school.repository.StudentRepository;
+import ru.hogwarts.school.model.Faculty;
 
 import org.springframework.stereotype.Service;
 
@@ -43,6 +44,15 @@ public class StudentService {
 
     public List<Student> filterByAge(int age) {
         return studentRepository.findByAge(age);
+    }
+
+    public List<Student> findByAgeBetween(int min, int max) {
+        return studentRepository.findByAgeBetween(min, max);
+    }
+
+    public Faculty getFacultyByStudentId(Long studentId) {
+        Student student = findStudent(studentId);
+        return (student != null) ? student.getFaculty() : null;
     }
 
 }

@@ -2,11 +2,13 @@ package ru.hogwarts.school.service;
 
 import ru.hogwarts.school.model.Faculty;
 import ru.hogwarts.school.repository.FacultyRepository;
+import ru.hogwarts.school.model.Student;
 
 import org.springframework.stereotype.Service;
 
 
 import java.util.List;
+import java.util.Collection;
 
 
 @Service
@@ -43,6 +45,15 @@ public class FacultyService {
 
     public List<Faculty> filterByColor(String color) {
         return facultyRepository.findByColorIgnoreCase(color);
+    }
+
+    public List<Faculty> findByNameOrColor(String search) {
+        return facultyRepository.findByNameIgnoreCaseOrColorIgnoreCase(search, search);
+    }
+
+    public Collection<Student> getStudentsByFacultyId(Long facultyId) {
+        Faculty faculty = findFaculty(facultyId);
+        return (faculty != null) ? faculty.getStudents() : null;
     }
 
 }
