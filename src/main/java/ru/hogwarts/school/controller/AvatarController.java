@@ -18,6 +18,8 @@ import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("avatar")
 public class AvatarController {
@@ -62,6 +64,19 @@ public class AvatarController {
             response.setContentLength((int) avatar.getFileSize());
             is.transferTo(os);
         }
+    }
+
+    @GetMapping("page")
+    public ResponseEntity<List<Avatar>> getAllAvatars(
+            @RequestParam("page") int page,
+            @RequestParam("size") int size) {
+
+        if (page < 1 || size < 1) {
+            return ResponseEntity.badRequest().build();
+        }
+
+        List<Avatar> avatars = avatarService.getAllAvatars(page, size);
+        return ResponseEntity.ok(avatars);
     }
 
 }

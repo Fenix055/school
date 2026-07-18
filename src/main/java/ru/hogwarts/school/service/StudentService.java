@@ -55,4 +55,16 @@ public class StudentService {
         return (student != null) ? student.getFaculty() : null;
     }
 
+    public Long getCountOfAllStudents() {
+        return studentRepository.getCountOfAllStudents();
+    }
+
+    public Double getAverageAgeOfStudents() {
+        return studentRepository.getAverageAgeOfStudents();
+    }
+
+    public List<Student> getLastFiveStudents() {
+        return studentRepository.getLastFiveStudents();
+    }
+
 }
