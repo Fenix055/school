@@ -70,4 +70,19 @@ public class StudentController {
         return ResponseEntity.ok(faculty);
     }
 
+    @GetMapping("count")
+    public Long getCountOfAllStudents() {
+        return studentService.getCountOfAllStudents();
+    }
+
+    @GetMapping("average-age")
+    public Double getAverageAgeOfStudents() {
+        return studentService.getAverageAgeOfStudents();
+    }
+
+    @GetMapping("last-five")
+    public List<Student> getLastFiveStudents() {
+        return studentService.getLastFiveStudents();
+    }
+
 }
