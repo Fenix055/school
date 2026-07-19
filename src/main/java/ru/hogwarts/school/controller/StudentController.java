@@ -85,4 +85,14 @@ public class StudentController {
         return studentService.getLastFiveStudents();
     }
 
+    @GetMapping("names-with-a")
+    public List<String> getAllNamesStartingWithA() {
+        return studentService.getAllNamesStartingWithA();
+    }
+
+    @GetMapping("average-age-stream")
+    public Double getAverageAgeUsingStreams() {
+        return studentService.getAverageAgeStreams();
+    }
+
 }

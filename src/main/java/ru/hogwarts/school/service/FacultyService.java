@@ -11,6 +11,7 @@ import org.slf4j.LoggerFactory;
 
 import java.util.List;
 import java.util.Collection;
+import java.util.Comparator;
 
 
 @Service
@@ -79,6 +80,16 @@ public class FacultyService {
             return null;
         }
         return faculty.getStudents();
+    }
+
+    public String getLongestFacultyName() {
+        logger.info("Был вызван метод для поиска самого длинного названия факультета");
+
+        return facultyRepository.findAll().stream()
+                .map(Faculty::getName)
+                .filter(name -> name != null && !name.isBlank())
+                .max(Comparator.comparingInt(String::length))
+                .orElse("Факультеты не найдены");
     }
 
 }
