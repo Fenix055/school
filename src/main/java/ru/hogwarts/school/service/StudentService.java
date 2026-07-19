@@ -112,4 +112,24 @@ public class StudentService {
         return studentRepository.getLastFiveStudents();
     }
 
+    public List<String> getAllNamesStartingWithA() {
+        logger.info("Был вызван метод для получения отсортированных имен студентов на букву 'А'");
+
+        return studentRepository.findAll().stream()
+                .map(Student::getName)
+                .filter(name -> name != null && name.toUpperCase().startsWith("А"))
+                .map(String::toUpperCase)
+                .sorted()
+                .toList();
+    }
+
+    public Double getAverageAgeStreams() {
+        logger.info("Был вызван метод для расчета среднего возраста студентов с помощью Stream API");
+
+        return studentRepository.findAll().stream()
+                .mapToInt(Student::getAge)
+                .average()
+                .orElse(0.0);
+    }
+
 }
